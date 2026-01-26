@@ -1,10 +1,8 @@
-//Employee.h
-#ifndef EMPLOYEE_H
-#define EMPLOYEE_H
-
+#include <iostream>
 #include <string>
 using namespace std;
 
+// ------------------- Abstract Employee Class -------------------
 class Employee
 {
 protected:
@@ -26,24 +24,14 @@ public:
     virtual ~Employee() {}
 };
 
-#endif
-
-//Salaried_Employee.h
-#ifndef SALARIEDEMPLOYEE_H
-#define SALARIEDEMPLOYEE_H
-
-#include "Employee.h"
-#include <iostream>
-using namespace std;
-
+// ------------------- SalariedEmployee Class -------------------
 class SalariedEmployee : public Employee
 {
 private:
     double weeklySalary;
 
 public:
-    SalariedEmployee(string n, double salary)
-        : Employee(n)
+    SalariedEmployee(string n, double salary) : Employee(n)
     {
         weeklySalary = salary;
     }
@@ -60,16 +48,7 @@ public:
     }
 };
 
-#endif
-
-//HourlyEmployee.h
-#ifndef HOURLYEMPLOYEE_H
-#define HOURLYEMPLOYEE_H
-
-#include "Employee.h"
-#include <iostream>
-using namespace std;
-
+// ------------------- HourlyEmployee Class -------------------
 class HourlyEmployee : public Employee
 {
 private:
@@ -77,8 +56,7 @@ private:
     int hours;
 
 public:
-    HourlyEmployee(string n, double w, int h)
-        : Employee(n)
+    HourlyEmployee(string n, double w, int h) : Employee(n)
     {
         wage = w;
         hours = h;
@@ -97,16 +75,10 @@ public:
     }
 };
 
-#endif
-
-//Main.cpp
-#include <iostream>
-#include "SalariedEmployee.h"
-#include "HourlyEmployee.h"
-using namespace std;
-
+// ------------------- MAIN FUNCTION -------------------
 int main()
 {
+    // Create dynamic Employee objects
     Employee* emp1 = new SalariedEmployee("Alice", 800);
     Employee* emp2 = new HourlyEmployee("Bob", 15, 40);
 
@@ -118,26 +90,9 @@ int main()
     emp2->display();
     cout << "Earnings: " << emp2->earnings() << endl;
 
+    // Free memory
     delete emp1;
     delete emp2;
 
     return 0;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
