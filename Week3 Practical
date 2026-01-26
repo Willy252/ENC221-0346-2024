@@ -1,0 +1,65 @@
+Introduction to Data Types
+
+Data types in C++ specify the type of data that a variable can store. They help the compiler allocate appropriate memory and ensure proper operations on variables. C++ data types are broadly classified into basic, derived, and user-defined data types.
+
+List of C++ Data Types with Examples
+
+1. Basic (Primitive) Data Types
+Basic data types are used to store simple values.
+
+int – stores integer values
+
+float – stores decimal numbers
+
+double – stores large decimal numbers
+
+char – stores a single character
+
+bool – stores true or false values
+
+2. Derived Data Types
+Derived data types are formed using basic data types.
+
+Array
+
+Pointer
+
+Reference
+
+Function
+
+3. User-Defined Data Types
+User-defined data types allow programmers to create custom data types.
+
+struct
+
+union
+
+enum
+
+typedef
+
+Program Implementation
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int number = 10;
+    float rate = 5.5;
+    double value = 123.456;
+    char grade = 'A';
+    bool status = true;
+
+    cout << "Integer value: " << number << endl;
+    cout << "Float value: " << rate << endl;
+    cout << "Double value: " << value << endl;
+    cout << "Character value: " << grade << endl;
+    cout << "Boolean value: " << status << endl;
+
+    return 0;
+}
+
+Output
+
+The program displays values of different C++ data types, demonstrating how various types of data are stored and accessed.
