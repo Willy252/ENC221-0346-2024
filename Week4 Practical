@@ -1,0 +1,70 @@
+C++ Control Structures
+
+Selection and Iteration Statements with Pseudocode
+
+Aim
+
+The aim of this practical is to write C++ data-structure-style pseudocode and study selection and iteration statements used for decision making and looping in programs.
+
+Introduction
+
+Control structures in C++ determine the flow of program execution. Selection statements allow a program to choose different paths based on conditions, while iteration statements allow repeated execution of a block of code until a condition is satisfied.
+
+Selection Statements
+
+Selection statements are used to make decisions in a program. Common selection statements in C++ include if, if-else, and switch.
+
+Pseudocode for Selection Statement (if-else):
+
+START
+Read a number
+IF number is even
+    Print "Even number"
+ELSE
+    Print "Odd number"
+END IF
+STOP
+
+Iteration Statements
+
+Iteration statements are used to repeat a set of instructions. Common iteration statements in C++ are for, while, and do-while loops.
+
+Pseudocode for Iteration Statement (for loop):
+
+START
+FOR i = 1 to 5
+    Print i
+END FOR
+STOP
+
+Program Implementation
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int num;
+
+    // Selection statement
+    cout << "Enter a number: ";
+    cin >> num;
+
+    if (num % 2 == 0)
+        cout << "The number is Even" << endl;
+    else
+        cout << "The number is Odd" << endl;
+
+    // Iteration statement
+    cout << "Numbers from 1 to 5 are: ";
+    for (int i = 1; i <= 5; i++)
+    {
+        cout << i << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+
+Output
+
+The program first displays whether the entered number is even or odd using a selection statement, and then prints numbers from 1 to 5 using an iteration statement.
