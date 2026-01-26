@@ -1,0 +1,48 @@
+Standard C++ Review
+Aim
+
+The aim of this practical is to review the C++ standard library by including multiple standard header files and demonstrating their basic facilities in a single program.
+
+Overview of Standard Library
+
+The C++ Standard Library provides a rich set of built-in functions, classes, and templates that help programmers perform common tasks efficiently. These libraries reduce development time and improve program reliability. Common facilities include input/output operations, mathematical computations, string handling, containers, and algorithms.
+
+Description of Header Files Used
+
+In this program, five standard header files are used. The <iostream> header is used for standard input and output operations. The <cmath> header provides mathematical functions such as square root. The <string> header supports string manipulation. The <vector> header allows dynamic storage of elements, and <algorithm> provides common algorithms like sorting.
+
+Program Implementation
+#include <iostream>
+#include <cmath>
+#include <string>
+#include <vector>
+#include <algorithm>
+
+using namespace std;
+
+int main()
+{
+    cout << "Standard C++ Library Review" << endl;
+
+    double value = 16;
+    cout << "Square root of " << value << " is " << sqrt(value) << endl;
+
+    string subject = "C++ Programming";
+    cout << "Subject Name: " << subject << endl;
+
+    vector<int> data = {8, 3, 6, 1, 9};
+    sort(data.begin(), data.end());
+
+    cout << "Sorted values: ";
+    for (int x : data)
+    {
+        cout << x << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+
+Output
+
+The program executes successfully and displays output demonstrating input/output handling, mathematical operations, string usage, vector container functionality, and sorting using standard algorithms.
