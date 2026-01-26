@@ -1,0 +1,32 @@
+Main Function in C++
+
+The main() function is the entry point of every C++ program. Program execution always begins from the main() function. It controls the flow of execution and returns an integer value to the operating system indicating successful or unsuccessful program termination.
+
+Attributes of main() Function
+
+The main() function has several important attributes. It must return an integer type. It may or may not take parameters. Common valid forms of main() include int main() and int main(int argc, char* argv[]). A return value of 0 indicates successful execution, while a non-zero value indicates an error.
+
+Namespace in C++
+
+A namespace is a declarative region that provides a scope to identifiers such as variables, functions, and classes. Namespaces are used to avoid name conflicts, especially in large programs or when using multiple libraries.
+
+Uses of Namespace
+
+Namespaces help organize code logically, prevent naming collisions, and improve code readability and maintainability. The standard C++ library uses the std namespace. The using keyword allows access to namespace members without repeatedly specifying the namespace name.
+
+Program Implementation
+#include <iostream>
+
+using namespace std;
+
+int main()
+{
+    cout << "Demonstration of main function and namespace" << endl;
+    cout << "This program executes successfully." << endl;
+
+    return 0;
+}
+
+Output
+
+The program executes starting from the main() function and displays messages using standard input and output facilities through the std namespace.
