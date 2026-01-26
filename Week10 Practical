@@ -1,0 +1,143 @@
+//Employee.h
+#ifndef EMPLOYEE_H
+#define EMPLOYEE_H
+
+#include <string>
+using namespace std;
+
+class Employee
+{
+protected:
+    string name;
+
+public:
+    Employee(string n)
+    {
+        name = n;
+    }
+
+    virtual double earnings() = 0; // Pure virtual function
+
+    virtual void display()
+    {
+        cout << "Employee Name: " << name << endl;
+    }
+
+    virtual ~Employee() {}
+};
+
+#endif
+
+//Salaried_Employee.h
+#ifndef SALARIEDEMPLOYEE_H
+#define SALARIEDEMPLOYEE_H
+
+#include "Employee.h"
+#include <iostream>
+using namespace std;
+
+class SalariedEmployee : public Employee
+{
+private:
+    double weeklySalary;
+
+public:
+    SalariedEmployee(string n, double salary)
+        : Employee(n)
+    {
+        weeklySalary = salary;
+    }
+
+    double earnings()
+    {
+        return weeklySalary;
+    }
+
+    void display()
+    {
+        Employee::display();
+        cout << "Weekly Salary: " << weeklySalary << endl;
+    }
+};
+
+#endif
+
+//HourlyEmployee.h
+#ifndef HOURLYEMPLOYEE_H
+#define HOURLYEMPLOYEE_H
+
+#include "Employee.h"
+#include <iostream>
+using namespace std;
+
+class HourlyEmployee : public Employee
+{
+private:
+    double wage;
+    int hours;
+
+public:
+    HourlyEmployee(string n, double w, int h)
+        : Employee(n)
+    {
+        wage = w;
+        hours = h;
+    }
+
+    double earnings()
+    {
+        return wage * hours;
+    }
+
+    void display()
+    {
+        Employee::display();
+        cout << "Hourly Wage: " << wage << endl;
+        cout << "Hours Worked: " << hours << endl;
+    }
+};
+
+#endif
+
+//Main.cpp
+#include <iostream>
+#include "SalariedEmployee.h"
+#include "HourlyEmployee.h"
+using namespace std;
+
+int main()
+{
+    Employee* emp1 = new SalariedEmployee("Alice", 800);
+    Employee* emp2 = new HourlyEmployee("Bob", 15, 40);
+
+    cout << "Salaried Employee Details\n";
+    emp1->display();
+    cout << "Earnings: " << emp1->earnings() << endl;
+
+    cout << "\nHourly Employee Details\n";
+    emp2->display();
+    cout << "Earnings: " << emp2->earnings() << endl;
+
+    delete emp1;
+    delete emp2;
+
+    return 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
